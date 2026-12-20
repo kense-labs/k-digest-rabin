@@ -1,0 +1,8 @@
+{
+  "scope": "内容定义分块 (CDC) Rabin 滚动多项式指纹切分器，严格保障每块长度落于 [min_sz, max_sz]（末块 <= max_sz）且总字节守恒。",
+  "domain": "覆盖不同 min_sz/max_sz 参数（含非法 min > max）与掩码阈值共 32 组样本。",
+  "mutant": [
+    "if min_sz <= 0 || max_sz < min_sz || mask == 0 {",
+    "if min_sz <= 0 || max_sz < min_sz - 10 || mask == 0 {"
+  ]
+}
