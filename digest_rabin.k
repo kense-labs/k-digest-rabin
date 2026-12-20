@@ -1,7 +1,7 @@
 namespace digest_rabin;
 
 import std;
-import .internal.core;
+import .internal.digest_rabin_core;
 
 struct ChunkPlan {
     lengths:     i64[32] = [0; 32],
@@ -23,7 +23,7 @@ fn cut_chunks(data: const u8[:], min_sz: i64, max_sz: i64, mask: u64, out: Chunk
     var cur_len: i64 = 0;
     var fp:      u64 = 0;
     for i in data.len {
-        fp = core::roll_step(fp, data[i]);
+        fp = digest_rabin_core::roll_step(fp, data[i]);
         cur_len += 1;
         let hit = cur_len >= min_sz && ((fp & mask) == 0);
         if hit || cur_len == max_sz {

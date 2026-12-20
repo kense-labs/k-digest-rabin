@@ -1,4 +1,4 @@
-namespace core;
+namespace digest_rabin_core;
 
 import std;
 
