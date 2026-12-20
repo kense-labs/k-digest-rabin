@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `5dc382624dc5b76eb736b84b95d7be13076e8e2b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `53fa48d4e4c10de6d5ae7409a7cc9df2113cdef6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为内容定义分块 (CDC) Rabin 滚动多项式指纹切分器，严格保障每块长度落于 [min_sz, max_sz]（末块 <= max_sz）且总字节守恒。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 10 个，为假的有 22 个。
 - 输入边界为覆盖不同 min_sz/max_sz 参数（含非法 min > max）与掩码阈值共 32 组样本。

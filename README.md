@@ -1,6 +1,6 @@
 # k-digest-rabin
 
-K0315 · 内容分块指纹 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0315 · 内容分块指纹 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 内容定义分块 (CDC) Rabin 滚动多项式指纹切分器，严格保障每块长度落于 [min_sz, max_sz]（末块 <= max_sz）且总字节守恒。
 
@@ -11,7 +11,7 @@ K0315 · 内容分块指纹 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import digest_rabin;`：
 
 ```sh
-k add kense-labs/k-digest-rabin --version "^0.1.0"
+k add kense-labs/k-digest-rabin --version "^0.1.1"
 k lock
 k audit
 ```
