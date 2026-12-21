@@ -9,13 +9,13 @@ struct ChunkPlan {
     total_bytes: i64     = 0,
 }
 
-fn rabin_diagnostic(rc: i64) -> const u8[:] {
+inline fn rabin_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_chunk_bounds"; }
     return "too_many_chunks";
 }
 
-fn cut_chunks(data: const u8[:], min_sz: i64, max_sz: i64, mask: u64, out: ChunkPlan&) -> i64 {
+inline fn cut_chunks(data: const u8[:], min_sz: i64, max_sz: i64, mask: u64, out: ChunkPlan&) -> i64 {
     var next = ChunkPlan { .. };
     if min_sz <= 0 || max_sz < min_sz || mask == 0 {
         return 1;
@@ -30,7 +30,7 @@ fn cut_chunks(data: const u8[:], min_sz: i64, max_sz: i64, mask: u64, out: Chunk
             if next.count >= 32 {
                 return 2;
             }
-            next.lengths[next.count] = cur_len;
+            next.lengths[(next.count) & 31] = cur_len;
             next.count += 1;
             next.total_bytes += cur_len;
             cur_len = 0;
@@ -41,7 +41,7 @@ fn cut_chunks(data: const u8[:], min_sz: i64, max_sz: i64, mask: u64, out: Chunk
         if next.count >= 32 {
             return 2;
         }
-        next.lengths[next.count] = cur_len;
+        next.lengths[(next.count) & 31] = cur_len;
         next.count += 1;
         next.total_bytes += cur_len;
     }
